@@ -1,7 +1,7 @@
 # Co-Work Flow
 
 1. 프로젝트에서 이슈 생성
-2. 이슈로 브런치 생성
+2. 이슈 `develop`에서 분기하여 브런치 생성
 3. 코드 작업
 4. `develop`로 PR
 5. code review
