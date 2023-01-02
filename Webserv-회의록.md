@@ -1,8 +1,8 @@
 전체 회의록을 정리하는 공간입니다. 
 
 <details>
-<summary># 2023년 1월 1주차 회의</summary>
-
+<summary>2023년 1월 1주차 회의</summary>
+# 2023년 1월 1주차 회의
 ## 참여자 
 * seojin
 * silee
