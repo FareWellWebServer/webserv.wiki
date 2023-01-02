@@ -49,3 +49,14 @@ TEST: bookController 테스트 코드 추가
 - [ ] todo 1
 - [ ] todo 2
 ```
+
+## co-work flow
+
+1. 프로젝트에서 이슈 생성
+2. 이슈로 브런치 생성
+3. 코드 작업
+4. `develop`로 PR
+5. code review
+6. Merge
+
+위에 작업 반복.
