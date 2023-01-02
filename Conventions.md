@@ -1,4 +1,4 @@
-# co-work flow
+# Co-Work Flow
 
 1. 프로젝트에서 이슈 생성
 2. 이슈로 브런치 생성
@@ -10,7 +10,7 @@
 위 작업 반복.
 
 ## Code Convention
-![google c++ style guide](https://google.github.io/styleguide/cppguide.html)를 따른다.
+[google c++ style guide](https://google.github.io/styleguide/cppguide.html)를 따른다.
 
 ## Commit Conventions
 ### commit의 기준
