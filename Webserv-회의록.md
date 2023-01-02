@@ -2,8 +2,11 @@
 
 <details>
 <summary>2023년 1월 1주차 회의</summary>
+
 # 2023년 1월 1주차 회의
+
 ## 참여자 
+
 * seojin
 * silee
 * jinhokim
