@@ -57,4 +57,15 @@
     - Echo server를 허용함수로 만드는 것. (허용함수로 파악)
     - HTTP 완벽가이드 웹서버 150p 읽기
     - 본 학습목표는 다음주 화요일까지 진행하며, 매일 코어 학습 시간에는 학습한 내용을 짝에게 설명하고, 남은 시간 중에는 질문이나 어려운 내용등을 논의한다. 
+## code style 
+    - reference와 포인터 모두 자료형에 붙혀서 작성.
+ ```cpp
+ ⭕️ : int& foo;
+ ❌ : int & bar; or int &bar;
+ ```
+    - return 괄호 없이
+    - void 반환 함수 일 때, return 사용 필수!
+    - tab 간격은 4칸.
+    - doxygen (vscode extension) 을 사용하여 작성한다.
+    - 클래스 생성 시 public, protected, private 순서로 작성
 </details>
