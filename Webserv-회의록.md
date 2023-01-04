@@ -69,4 +69,5 @@
     - doxygen (vscode extension) 을 사용하여 작성한다.
     - 주석은 함수 내부 말고 함수 선언 위에 작성할 것.
     - 클래스 생성 시 public, protected, private 순서로 작성
+    - define 말고 enum 사용하기
 </details>
