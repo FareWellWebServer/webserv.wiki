@@ -70,4 +70,19 @@
     - 주석은 함수 내부 말고 함수 선언 위에 작성할 것.
     - 클래스 생성 시 public, protected, private 순서로 작성
     - define 말고 enum 사용하기
+    - 일반변수는 snake case 
+    - 멤버변수는 snake case. 하지만 끝에 언더바 붙힘. (Ex. int this_is_example_)
+    - 모든 함수는 Pascal case. (Ex. void Example_Fun)
+```cpp
+int num; // 일반변수 snake case
+
+class example {
+
+  int test_; // 멤버변수 snake case + _
+
+  void Example_Function(); // 함수는 Pascal case
+
+}
+```
+
 </details>
