@@ -12,6 +12,35 @@
 ## Code Convention
 [google c++ style guide](https://google.github.io/styleguide/cppguide.html)를 따른다.
 
+## code style 
+    - reference와 포인터 모두 자료형에 붙혀서 작성.
+ ```cpp
+ ⭕️ : int& foo;
+ ❌ : int & bar; or int &bar;
+ ```
+    - return 괄호 없이
+    - void 반환 함수 일 때, return 사용 필수!
+    - tab 간격은 4칸.
+    - doxygen (vscode extension) 을 사용하여 작성한다.
+    - 주석은 함수 내부 말고 함수 선언 위에 작성할 것.
+    - 클래스 생성 시 public, protected, private 순서로 작성
+    - define 말고 enum 사용하기
+    - 일반변수는 snake case 
+    - 멤버변수는 snake case. 하지만 끝에 언더바 붙힘. (Ex. int this_is_example_)
+    - 모든 함수는 Pascal case. (Ex. void Example_Fun)
+```cpp
+int num; // 일반변수 snake case
+
+class example {
+
+  int test_; // 멤버변수 snake case + _
+
+  void Example_Function(); // 함수는 Pascal case
+
+}
+```
+
+
 ## Commit Conventions
 ### commit의 기준
 
