@@ -2,22 +2,27 @@
 - 작성일 : 2023-01-16 
 
 ```mermaid
-flowchart LR
+flowchart TB
     a4-->|HTTP OUTPUT|client
     client-->|HTTP INPUT|a1
     config-->a3
     files-->a5
     subgraph client
-    c[HTTP client]
+    c((HTTP client))
     end
     subgraph server
     a3[initProcessor]-->|Server launched|a1 
     a1[RequestHandler]-->CoreController
       subgraph CoreController
          a5[MethodProcessor]
+            subgraph processingPart
+                a7[normal index.HTML]
+                a8[CGI Program]
+            end
          a6[MsgComposer]
+        a5---processingPart---a6
       end
-    CoreController-->a4[ResponseHandler]
+    a6-->a4[ResponseHandler]
     end
     subgraph config
     cf[webserv.config]
