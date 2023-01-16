@@ -32,6 +32,7 @@ flowchart TD
     end
     subgraph files
     f[target.html]
+    f2[CGI executable files]
     end
 ```
 
