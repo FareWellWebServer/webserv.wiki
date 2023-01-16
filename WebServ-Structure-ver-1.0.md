@@ -12,7 +12,7 @@ flowchart TB
     end
     subgraph server
     a3[initProcessor]-->|Server launched|a1 
-    a1[RequestHandler]-->CoreController
+    a1[ReqHandler]-->CoreController
       subgraph CoreController
          a5[MethodProcessor]
             subgraph processingPart
@@ -22,7 +22,7 @@ flowchart TB
          a6[MsgComposer]
         a5---processingPart---a6
       end
-    a6-->a4[ResponseHandler]
+    a6-->a4[ResHandler]
     end
     subgraph config
     cf[webserv.config]
@@ -36,11 +36,11 @@ flowchart TB
     - configure file 읽고 유효성 검사 
     - configure file 클래스 인스턴스 
     - Server init 
-- RequestHandler 
+- ReqHandler 
     - listen
     - client 이벤트 발생 시 client HTTP 메시지를 수용한다. 
     - validation 검사를 통해 Client 와 커넥션을 맺을 지 검사한다. 
-    - ResponseController 에서 처리 가능한 형태로 파싱을 마무리하고, 이를 전달한다. 
+    - ResController 에서 처리 가능한 형태로 파싱을 마무리하고, 이를 전달한다. 
 - CoreController 
     - MethodProcessor 
         - 메소드를 기준으로 나눠져서, 각각에 대한 적절한 처리를 진행한다.
@@ -48,7 +48,7 @@ flowchart TB
     - MsgComposer
         - 최종 정리된 entity 에서 최종 메시지를 합성함
         - HTTP response 제작
-- ResponseHandler 
+- ResHandler 
     - Client에게 전달 역할
     - 성공적인 전달 이후 logging 진행 
     - set cookies
