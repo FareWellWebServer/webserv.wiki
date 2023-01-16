@@ -2,7 +2,7 @@
 - 작성일 : 2023-01-16 
 
 ```mermaid
-flowchart TB
+flowchart TD
     a4-->|HTTP OUTPUT|client
     client-->|HTTP INPUT|a1
     config-->a3
@@ -23,6 +23,9 @@ flowchart TB
         a5---processingPart---a6
       end
     a6-->a4[ResHandler]
+    a9((Logger))
+    a10((ErrorHandler))
+    a10 ---|서버 전체에서는 어디서든 로깅 호출| a9
     end
     subgraph config
     cf[webserv.config]
