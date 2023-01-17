@@ -1,3 +1,4 @@
+```cpp
 /* Config file parsing */
 class ServerConfigInfo {
     public:
@@ -36,3 +37,4 @@ class MsgComposer{
     private:
         // string.append  ||  pipe에 write해서 ResHandler에서 pipe read
 };
+```
