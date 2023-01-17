@@ -62,9 +62,6 @@ flowchart TD
     - 로깅을 바탕으로 Response Handling이 필요한 부분에서 작업 진행
 
 ```mermaid
----
-title: Animal example
----
 classDiagram
     note "From Duck till Zebra"
     Animal <|-- Duck
