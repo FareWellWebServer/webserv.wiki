@@ -1,40 +1,7 @@
 # WebServ Structure 1.0
-- 작성일 : 2023-01-16 
+- 작성일 : 2023-01-18
 
-```mermaid
-flowchart TD
-    a4-->|HTTP OUTPUT|client
-    client-->|HTTP INPUT|a1
-    config-->a3
-    files-->a5
-    subgraph client
-    c((HTTP client))
-    end
-    subgraph server
-    a3[initProcessor]-->|Server launched|a1 
-    a1[ReqHandler]-->CoreController
-      subgraph CoreController
-         a5[MethodProcessor]
-            subgraph processingPart
-                a7[normal index.HTML]
-                a8[CGI Program]
-            end
-         a6[MsgComposer]
-        a5---processingPart---a6
-      end
-    a6-->a4[ResHandler]
-    a9((Logger))
-    a10((ErrorHandler))
-    a10 ---|서버 전체에서는 어디서든 로깅 호출| a9
-    end
-    subgraph config
-    cf[webserv.config]
-    end
-    subgraph files
-    f[target.html]
-    f2[CGI executable files]
-    end
-```
+![](https://github.com/FareWellWebServer/webserv/blob/main/imgsrc/WebServ.drawio.png)
 
 - InitProcessor
     - configure file 읽고 유효성 검사 
@@ -60,3 +27,4 @@ flowchart TD
     - 로그 정보를 throw로 받거나, 최종 마무리와 함께 전달
     - 로깅 작업으로 파일 남김
     - 로깅을 바탕으로 Response Handling이 필요한 부분에서 작업 진행
+
