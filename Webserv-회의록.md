@@ -71,7 +71,29 @@
     - 현재 구조가 완벽하진 않으나 구조 적으로 각 처리 클래스들이 멤버변수를 갖지 않아도 되는 구조다.
     - 이런 점에서 일단 구현을 하다가 여러 방법으로 묶어서 처리 하는 것으로 만들어보면 좋으리라 판단됨.'
     - 대안 : `Functor(함수객체)`,`네임스페이스로 묶어서 함수로 처리` ..etc (확정이 아닌 이유는 각 기능이 가지는 장단점이 있으니 이를 고려해보자)
-  - 
+  - (하류) 
+    - Structure UML, Class UML 리뷰함. 해당 내용은 위키의 문서를 확인할 것(본 회의 이후 내용도 적용 예정)
+    - Makefile -D 옵션을 활용하여 디버깅 할 부분별로 컴파일시 전달할 인자를 통해 디버그 출력하는 컨벤션 관련 내용제시 
+    - 하는 과정에서 성글님을 통해 VSC pretask 세팅을 통한 디버깅 자동화와 VSC 디버깅 방법을 배움
+    - 추가로 제안하고 싶은 코드 내용이나, 컴파일 과정에서 도움되는 팁들은 `/testcode/{intra id}`를 활용할것을 제안함 
+  - (동초이) Metadata 관련 전반 내용 정리
+    - HTTP 헤더의 response case, request case 필수로 구현해야 한다는 부분을 지정함. 따라서 해당 헤더에 대해서는 파싱 및 대응을 하도록 결정함(GPT를 통해 알아냄, 링크는 [여기](https://42born2code.slack.com/archives/C04HE0X6SNS/p1674041820023359?thread_ts=1674027887.860179&cid=C04HE0X6SNS)
+    - 헤더 관련해서 디테일하게 처리 방식과, 각 헤더가 의미하는 바를 처리하는 방법은 RFC를 때때로 확인해야할 것으로 보인다.
+    - ClientMetaDatas 클래스의 경우 기존 map<int, class MetaData> 데이터 구조를 활용하려고 했다. 하지만 node 형으로 구현해서 내부에 구현하는 형태가 오히려 좋다는 판단이 서서 현재는 다음과 같은 구조를 하기로 지정함.
+    ```cpp
+      class ClientMetaDatas {
+        std::map<int fd, struct node> info;
+      }
+    ```
+    - ClientMetaDatas 의 info 안에 들어갈 멤버 변수는 다음과 같이 지정한다. 
+      - kevent * 구조체 : udata 안에 해당 client 가 접근하려는 Server location config pointer를 넣어줌 
+      - HTTP 관련 : 요청 메소드, URL, 헤더, 버전(x) : 버전 정보는 이미 유효성 검사에서 걸러졌기 때문에 필요 없다고 판단했다. 
+      - 상태코드 : error checking
+  - (성글) 기타 코드 클래스 작성에서의 컨벤션 추가 
+    - public 메소드 사용 시 find*byFD의 형식을 취하자. 다음 컨벤션의 형식은 [이 링크](https://42born2code.slack.com/archives/C04HE0X6SNS/p1674055437520189)를 참고할것.
+    - `FindPortbyFD(fd)`
+    - `{class_var}.insert(kevent * newCurr)`
+    - `{class_var}.setHeader(int fd, struct HTTPmsg)`
 
 
 </details>
