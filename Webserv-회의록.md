@@ -81,8 +81,14 @@
     - 헤더 관련해서 디테일하게 처리 방식과, 각 헤더가 의미하는 바를 처리하는 방법은 RFC를 때때로 확인해야할 것으로 보인다.
     - ClientMetaDatas 클래스의 경우 기존 map<int, class MetaData> 데이터 구조를 활용하려고 했다. 하지만 node 형으로 구현해서 내부에 구현하는 형태가 오히려 좋다는 판단이 서서 현재는 다음과 같은 구조를 하기로 지정함.
     ```cpp
+      struct node {
+        struct kevent *  event_data;
+        ???????          HTTP_data;
+        enum             status_code;
+      }
+ 
       class ClientMetaDatas {
-        std::map<int fd, struct node> info;
+        std::map<int fd, struct node> clinet_meta_data;
       }
     ```
     - ClientMetaDatas 의 info 안에 들어갈 멤버 변수는 다음과 같이 지정한다. 
