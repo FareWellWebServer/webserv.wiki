@@ -1,4 +1,10 @@
-# WebServ Structure 1.0
+# WebSev Structure 1.2
+- 작성일 : 2023-01-20
+![](https://github.com/FareWellWebServer/webserv/blob/develop/imgsrc/WebServ-Structure.drawio.png)
+
+<details>
+<summary>WebServ Structure 1.0</summary>
+
 - 작성일 : 2023-01-18
 
 ![](https://github.com/FareWellWebServer/webserv/blob/main/imgsrc/WebServ.drawio.png)
@@ -27,4 +33,4 @@
     - 로그 정보를 throw로 받거나, 최종 마무리와 함께 전달
     - 로깅 작업으로 파일 남김
     - 로깅을 바탕으로 Response Handling이 필요한 부분에서 작업 진행
-
+</details>
