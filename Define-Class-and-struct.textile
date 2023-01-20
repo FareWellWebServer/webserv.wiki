@@ -1,3 +1,14 @@
+# ver 1.2 
+![](https://github.com/FareWellWebServer/webserv/blob/develop/imgsrc/WebServ-Class.drawio.png)
+- 변경 사항 
+  1. Server Config 파트의 지정된 형태 + 시리님, 진호님이 현재 제작 중. 이후 피드백을 해볼 예정 
+  2. ClientMetaDatas 라는 클래스를 만들어, Client 데이터를 저장하여 관리하는 것으로 지정 
+    - 이때, 내부는 관리성을 위해 `std::map<int fd, structure node>`의 구조로 관리할 것이며, 이들을 사용하기 위해선 [byFD 컨벤션](https://42born2code.slack.com/archives/C04HE0X6SNS/p1674055437520189)을 활용한다.
+    - 또한 내부 strcuture node 라는 것은 kevent를 포함하여 각종 정보들을 담고 있다. 이때, 담을 데이터는 다음과 같다. 
+      - kevent * event_data; (event_data->udata = server_config)
+      - ??? HTTP_datas; (메서드를 포함한 requst 정보)
+      - enum status_code; (발생 가능한 에러 상태를 담아두는 용도)
+
 <details>
 <summary>ver 1.0</summary>
 ```cpp
