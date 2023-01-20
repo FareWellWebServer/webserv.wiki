@@ -3,10 +3,10 @@
 ![](https://github.com/FareWellWebServer/webserv/blob/develop/imgsrc/WebServ-Structure.drawio.png)
 
 - 변경사항 정리 
-  1. 기존의 core processor 로 통합되어 있던 `MethodProcessor`와 `MsgComposer`를 끄집어 내며, core 의 기능을 폐지 
-  2. Error Handler가 에러를 핸들링하는 과정에서 에러페이지를 만드는 것이 용도가 명확해 지는 것으로 판단하여, 에러 검출시 이후 처리하여 MsgComposer로 이동, 기존에 만들어진 Entity가 존재 한다면 해당 Entity 를 지우고, 에러 페이지와 함께 MsgComposer로 가는 루틴으로 변경. 
-  3. 이를 통해 MsgComposer 는 에러의 존재 여부를 인지하지 않고, 그냥 지정된 HTTP 본문과 함께 쓸 메시지를 작성하여 ReqHandler로 전달한다. 
-  4. 기존의 LogHandler는 ErrorHandler로 바로 가는 루트를 탔지만, ErrorHandler의 용도 개편에 따라 반드시 ReqHandler에서 결론지어진 내용들을 기준으로 Log 메시지를 제작하여 남기는 것으로 수정함.  
+  1. 기존의 core processor 로 통합되어 있던 `MethodProcessor`와 `MsgComposer`를 끄집어 내며, `core Processor`의 기능을 폐지 
+  2. `ErrorHandler`가 에러를 핸들링하는 과정에서 에러페이지를 만드는 것이 용도가 명확해 지는 것으로 판단하여, `에러 검출 시 이에 대해 처리하여 MsgComposer로 이동`, 기존에 만들어진 `Entity`가 존재 한다면 해당 `Entity 를 지우고`, `에러 페이지를 위한 Entity`와 함께 `MsgComposer`로 가는 루틴으로 변경. 
+  3. 이를 통해 `MsgComposer` 는 `에러의 존재 여부를 인지하지 않고`, 그냥 `지정된 HTTP 본문(에러페이지 일 수도 있고, 아닐 수도 있다)`과 함께 쓸 HTTP 메시지를 작성하여 `ReqHandler`로 전달한다. 
+  4. 기존의 `LogHandler`는 `ErrorHandler`에서 에러를 검출 시 바로 로깅하러 갈 수 있는 로직이었으나,  ErrorHandler의 용도 개편에 따라 **반드시** `ReqHandler`에서 결론지어진 내용들을 기준으로 Log 메시지를 제작하여 남기는 것으로 수정함.  
 
 <details>
 <summary>WebServ Structure 1.0</summary>
